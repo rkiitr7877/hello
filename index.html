@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <title>Sorry ❤️</title>
 
+<!-- WhatsApp Preview Control -->
+<meta property="og:title" content="Sorry ❤️">
+<meta property="og:description" content="I made something for you… please open it 🥺💖">
+<meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+<meta property="og:url" content="https://rkiitr7877.github.io/hello/">
+
 <style>
 body {
     margin: 0;
@@ -63,7 +69,7 @@ button {
     color: white;
 }
 
-/* HEART STYLE */
+/* Heart style */
 .heart {
     position: fixed;
     top: -20px;
@@ -109,11 +115,10 @@ button {
 document.getElementById("noBtn").onclick = function() {
     document.getElementById("message").style.display = "block";
     document.getElementById("shayari").style.display = "block";
-
-    startHeartRain(); // 💥 trigger hearts
+    startHeartRain();
 };
 
-// HEART RAIN FUNCTION ❤️
+// Heart rain ❤️
 function startHeartRain() {
     setInterval(() => {
         const heart = document.createElement("div");
