@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    max-width: 600px;
+}
+
+h1 {
+    color: white;
+    font-size: 40px;
+}
+
+p {
+    color: white;
+    font-size: 20px;
+}
+
+.buttons {
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+#noBtn {
+    background: #28a745;
+    color: white;
+}
+
+#message, #shayari {
+    display: none;
+    margin-top: 20px;
+    font-size: 22px;
+    color: white;
+}
+
+/* HEART STYLE */
+.heart {
+    position: fixed;
+    top: -20px;
+    color: red;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>I'm Really Sorry 😔</h1>
+    <p>You mean a lot to me 💖</p>
+    <p>Are you still angry with me? 🥺</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 😡</button>
+        <button id="noBtn">No 😊</button>
+    </div>
+
+    <p id="message">Yayyy 😍 Thank you! I’ll make it up to you 💕</p>
+
+    <p id="shayari">
+        हर मोड़ पर मुकाम नहीं होता,<br>
+        दिल के रिश्तो का कोई नाम नहीं होता,<br>
+        चिराग की रौशनी से ढूंढा है आपको,<br>
+        आप जैसा दोस्त मिलना आसान नहीं होता 💖
+    </p>
+</div>
+
+<script>
+// NO button click 💖
+document.getElementById("noBtn").onclick = function() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("shayari").style.display = "block";
+
+    startHeartRain(); // 💥 trigger hearts
+};
+
+// HEART RAIN FUNCTION ❤️
+function startHeartRain() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 200);
+}
+
+// YES button escape 😈
+const yesBtn = document.getElementById("yesBtn");
+
+document.addEventListener("mousemove", (e) => {
+    const rect = yesBtn.getBoundingClientRect();
+
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 150) {
+        const x = Math.random() * 300 - 150;
+        const y = Math.random() * 300 - 150;
+
+        yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+        const texts = ["Nope 😜", "Missed 😂", "Try again 😆", "Hehe 😈"];
+        yesBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+    }
+});
+</script>
+
+</body>
+</html>
